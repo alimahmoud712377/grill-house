@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جريل هاوس — GRILL HOUSE | الغردقة</title>
+  <meta name="description" content="جريل هاوس الغردقة — أكل شرقي وغربي على أصوله، مشويات فحم، وإطلالة على البحر في شارع شيراتون، الغردقة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0d0c;
+      --bg-elevated: #171412;
+      --bg-card: #1c1815;
+      --gold: #d8b778;
+      --gold-dim: rgba(216, 183, 120, 0.16);
+      --gold-border: rgba(216, 183, 120, 0.28);
+      --accent: #d8b778;
+      --accent-dim: rgba(216, 183, 120, 0.16);
+      --accent-border: rgba(216, 183, 120, 0.45);
+      --cream: #fbf3ea;
+      --muted: #b9aa96;
+      --sea: #1d4e5f;
+      --sea-light: #2a6c82;
+      --sea-glow: rgba(29, 78, 95, 0.35);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--cream);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 78px;
+      background-image:
+        radial-gradient(circle at 85% 0%, var(--sea-glow), transparent 42%),
+        radial-gradient(circle at 15% 18%, rgba(216, 183, 120, 0.08), transparent 36%);
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    h1, h2, h3, .ruqaa {
+      font-family: "Aref Ruqaa", serif;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(15, 13, 12, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 70px;
+      padding-block: 8px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 56px;
+      width: 56px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid #d8b778;
+      background: #141012;
+      padding: 2px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      min-width: 0;
+    }
+
+    .brand-en {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cream);
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--gold-dim);
+      color: var(--gold);
+      outline: none;
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .brand-logo {
+        width: 44px;
+        height: 44px;
+      }
+      .brand-en {
+        font-size: 0.7rem;
+        letter-spacing: 0.05em;
+      }
+      .brand-sub {
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 4px;
+        border-top: 1px solid rgba(216, 183, 120, 0.12);
+        padding-top: 4px;
+      }
+      .nav-links a {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .brand-en { font-size: 0.92rem; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 0.95rem; padding: 6px 14px; }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding-block: 44px 36px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(216, 183, 120, 0.14);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(29, 78, 95, 0.28) 0%, rgba(15, 13, 12, 0.85) 55%, rgba(216, 183, 120, 0.08) 100%);
+      pointer-events: none;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 760px;
+      margin-inline: auto;
+      padding: 28px 18px;
+      border-radius: 24px;
+      background: linear-gradient(165deg, rgba(28, 24, 21, 0.92), rgba(15, 13, 12, 0.95));
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 768px) {
+      .hero { padding-block: 64px 48px; }
+      .hero-card { padding: 48px 36px; }
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(29, 78, 95, 0.65), rgba(29, 78, 95, 0.35));
+      border: 1px solid rgba(42, 108, 130, 0.7);
+      color: var(--cream);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.86rem;
+      font-weight: 800;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .rating-pill:hover {
+      background: rgba(216, 183, 120, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 4.1rem);
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-shadow: 0 4px 20px rgba(216, 183, 120, 0.18);
+    }
+
+    .hero-en-sub {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      direction: ltr;
+      margin-bottom: 18px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.8vw, 1.22rem);
+      color: var(--cream);
+      max-width: 590px;
+      margin-inline: auto;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: "Cairo", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #0f0d0c;
+    }
+
+    .btn-primary:hover {
+      background: #e3c68d;
+    }
+
+    .btn-sea {
+      background: var(--sea);
+      color: var(--cream);
+      border-color: rgba(42, 108, 130, 0.8);
+    }
+
+    .btn-sea:hover {
+      background: var(--sea-light);
+    }
+
+    .btn-outline {
+      background: rgba(251, 243, 234, 0.04);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-dim);
+    }
+
+    /* Sections General */
+    section {
+      padding-block: 38px;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding-block: 54px;
+      }
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 620px;
+      margin-inline: auto;
+    }
+
+    .divider {
+      width: 64px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sea-light), var(--gold));
+      margin: 10px auto 0;
+      border-radius: 99px;
+    }
+
+    /* 4 Info Cards & Rating Strip */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .info-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(216, 183, 120, 0.2);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sea), var(--gold));
+      opacity: 0.75;
+    }
+
+    .info-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .info-icon {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .info-card h3 {
+      font-family: "Cairo", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .info-card span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .price-rating-strip {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .info-strip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-border);
+      color: var(--cream);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .info-strip-pill strong {
+      color: var(--gold);
+    }
+
+    /* About */
+    .about-box {
+      background: linear-gradient(145deg, rgba(28, 24, 21, 0.95), rgba(29, 78, 95, 0.16));
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 26px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 768px) {
+      .about-box {
+        padding: 36px 40px;
+      }
+    }
+
+    .about-text {
+      font-size: 1.03rem;
+      color: var(--cream);
+      text-align: center;
+      max-width: 820px;
+      margin-inline: auto;
+      margin-bottom: 20px;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .about-tag {
+      background: rgba(15, 13, 12, 0.7);
+      border: 1px solid rgba(29, 78, 95, 0.65);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Featured Section (الأكثر طلبًا) */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .featured-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .featured-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.28s ease, transform 0.28s ease;
+    }
+
+    .featured-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .featured-img-wrap {
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #141012;
+      cursor: zoom-in;
+    }
+
+    .featured-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .featured-card:hover .featured-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .featured-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 4px 4px;
+      text-align: center;
+    }
+
+    .featured-title {
+      font-family: "Cairo", sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .featured-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .featured-btn {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      border-radius: 10px;
+    }
+
+    /* Menu Section */
+    .menu-controls {
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 24px;
+      transition: border-color 0.3s ease;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 44px 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg);
+      color: var(--cream);
+      font-family: "Cairo", sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      pointer-events: none;
+      font-size: 1.05rem;
+      transition: color 0.3s ease;
+    }
+
+    .category-filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) var(--bg);
+    }
+
+    @media (min-width: 768px) {
+      .category-filters {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+    }
+
+    .cat-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 183, 120, 0.25);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: "Cairo", sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--accent);
+      color: var(--cream);
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #0f0d0c;
+      border-color: var(--accent);
+    }
+
+    .menu-group {
+      margin-bottom: 28px;
+    }
+
+    .menu-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--accent-border);
+      transition: border-color 0.3s ease;
+    }
+
+    .menu-group-title {
+      font-size: 1.45rem;
+      color: var(--accent);
+      transition: color 0.3s ease;
+    }
+
+    .menu-group-note {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid rgba(216, 183, 120, 0.16);
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .menu-item:hover {
+      border-color: var(--accent);
+      background: #221d19;
+    }
+
+    .item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 2px;
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .item-price {
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      padding: 5px 10px;
+      border-radius: 10px;
+      direction: ltr;
+      white-space: nowrap;
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .menu-empty {
+      text-align: center;
+      padding: 34px 16px;
+      background: var(--bg-card);
+      border: 1px dashed var(--accent-border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      transition: border-color 0.3s ease;
+    }
+
+    .menu-tax-note {
+      margin-top: 22px;
+      text-align: center;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(29, 78, 95, 0.22);
+      border: 1px solid rgba(42, 108, 130, 0.55);
+      color: var(--cream);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* Gallery Section (من أجواء وعروض جريل هاوس) */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .promo-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .promo-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .gallery-food-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-food-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .gallery-food-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: zoom-in;
+      transition: border-color 0.28s ease, transform 0.28s ease;
+    }
+
+    .gallery-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .gallery-img-wrap {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #141012;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-card:hover .gallery-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .gallery-caption {
+      padding: 10px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cream);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10, 8, 9, 0.93);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 210;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(28, 24, 21, 0.9);
+      color: var(--gold);
+      font-size: 1.7rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--gold);
+      color: #0f0d0c;
+      border-color: var(--gold);
+    }
+
+    .lightbox-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw;
+      max-height: 94vh;
+    }
+
+    .lightbox-content img {
+      max-width: 92vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 1px solid var(--gold-border);
+      display: block;
+    }
+
+    .lightbox-caption {
+      color: var(--cream);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Location & Reviews */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .split-grid {
+        grid-template-columns: 1.25fr 0.95fr;
+        align-items: stretch;
+      }
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .address-box {
+      background: var(--bg);
+      border: 1px solid rgba(29, 78, 95, 0.65);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .address-label {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .address-text {
+      font-size: 0.98rem;
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .map-frame-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      background: var(--bg);
+    }
+
+    .location-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .location-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .share-feedback {
+      font-size: 0.84rem;
+      color: var(--gold);
+      text-align: center;
+      min-height: 1.2em;
+      font-weight: 600;
+    }
+
+    /* Reviews Box */
+    .rating-showcase {
+      background: linear-gradient(155deg, rgba(15, 13, 12, 0.9), rgba(216, 183, 120, 0.08));
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    .rating-big {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .rating-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 1.45rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      direction: ltr;
+    }
+
+    .rating-star-partial {
+      position: relative;
+      display: inline-block;
+      color: rgba(216, 183, 120, 0.28);
+    }
+
+    .rating-star-partial::before {
+      content: "★";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 80%;
+      overflow: hidden;
+      color: var(--gold);
+    }
+
+    .rating-summary-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .rating-source {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background: linear-gradient(155deg, var(--bg-card), rgba(29, 78, 95, 0.2));
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .phone-display {
+      display: inline-block;
+      direction: ltr;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-block: 8px 18px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--gold-border);
+      background: #0a0908;
+      padding-block: 28px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .footer-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cream);
+      background: var(--bg-card);
+    }
+
+    .footer-links a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Mobile Fixed Bottom Bar */
+    .mobile-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      inset-inline: 0;
+      z-index: 100;
+      background: rgba(15, 13, 12, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--gold-border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bottom-bar {
+        display: none;
+      }
+    }
+
+    .mobile-bar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .mb-call {
+      background: var(--sea);
+      color: var(--cream);
+    }
+
+    .mb-wa {
+      background: #1f6f4a;
+      color: #ffffff;
+    }
+
+    .mb-menu {
+      background: var(--gold);
+      color: #0f0d0c;
+    }
+
+    /* تأثير الفوكس على الزراير */
+    .btn:hover, .btn:focus-visible {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 0 0 3px rgba(216,183,120,0.45), 0 8px 20px rgba(0,0,0,0.4);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Sticky Top Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="جريل هاوس">
+        <img
+          src="data:image/png;base64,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"
+          alt="Grill House Logo"
+          class="brand-logo"
+        />
+        <div class="brand-text">
+          <span class="brand-en">GRILL HOUSE — RESTAURANT &amp; CAFE</span>
+          <span class="brand-sub">HURGHADA • SEA VIEW</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="القائمة الرئيسية">
+        <a href="#menu">المنيو</a>
+        <a href="#about">عن المطعم</a>
+        <a href="#location">المكان</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-badges">
+            <div class="location-badge">📍 الغردقة — شارع شيراتون</div>
+            <a href="#reviews" class="rating-pill" aria-label="تقييم جوجل 4.8 من 5 بناءً على 2,843 تقييم">
+              4.8 ★ (2,843)
+            </a>
+          </div>
+          <h1>جريل هاوس</h1>
+          <div class="hero-en-sub">GRILL HOUSE • RESTAURANT &amp; CAFE</div>
+          <p class="hero-tagline">
+            أكل شرقي وغربي على أصوله، مشويات فحم، وإطلالة على البحر في قلب الغردقة
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">🍽️ شوف المنيو</a>
+            <a
+              href="https://www.google.com/maps/place/Grill+House+Restaurant+%26+Cafe/@27.204056,33.849095,17z"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sea"
+            >📍 الاتجاهات</a>
+            <a
+              href="https://wa.me/201000490031"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >💬 واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Info Cards (Google Maps Services) -->
+    <section aria-label="خدمات المطعم">
+      <div class="container">
+        <div class="info-grid">
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">🍽️</span>
+            <h3>الأكل في الصالة</h3>
+            <span>Dine-in</span>
+          </div>
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">🌴</span>
+            <h3>جلسات خارجية</h3>
+            <span>Outdoor Seating</span>
+          </div>
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">🚗</span>
+            <h3>استلام من السيارة</h3>
+            <span>Curbside Pickup</span>
+          </div>
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">🛵</span>
+            <h3>توصيل بدون تلامس</h3>
+            <span>No-contact Delivery</span>
+          </div>
+        </div>
+
+        <div class="price-rating-strip">
+          <a href="#reviews" class="info-strip-pill">
+            ⭐ <strong>4.8 ★</strong> (2,843 تقييم على جوجل)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. About Section -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">عن جريل هاوس</h2>
+          <div class="divider"></div>
+        </div>
+        <div class="about-box">
+          <p class="about-text">
+            في جريل هاوس الغردقة، بنقدملك تجربة ضيافة مريحة بتجمع بين الأكل الشرقي والغربي الأصيل ومشويات الفحم الطازجة مع إطلالة ساحرة على البحر. استمتع بتشكيلة متنوعة من العصائر الفريش والمشروبات الباردة والساخنة، وسط أجواء هادئة تناسب العائلات مع صالة عائلية ومنطقة مخصصة للأطفال، كما نرحب باستضافة الاجتماعات والحفلات الصغيرة في مكان يجمع بين الراحة والمذاق المميز.
+          </p>
+          <div class="about-tags">
+            <span class="about-tag">🔥 أكل شرقي وغربي</span>
+            <span class="about-tag">🌊 إطلالة بحرية رائعة</span>
+            <span class="about-tag">🍹 عصائر فريش ومشروبات</span>
+            <span class="about-tag">🧸 صالة عائلية ومنطقة أطفال</span>
+            <span class="about-tag">🤝 اجتماعات وحفلات صغيرة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.5. Featured Section (الأكثر طلبًا) -->
+    <section id="featured">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">الأكثر طلبًا</h2>
+          <p class="section-subtitle">أطباق مختارة من جريل هاوس</p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="featured-grid">
+          <figure class="featured-card">
+            <div class="featured-img-wrap">
+              <img
+                src="food1.jpg"
+                alt="مشويات مشكل جريل هاوس"
+                loading="lazy"
+                class="lightbox-img"
+                data-caption="مشويات مشكل جريل هاوس"
+                onerror="this.closest('figure').style.display='none'"
+              />
+            </div>
+            <figcaption class="featured-body">
+              <div>
+                <h3 class="featured-title">مشويات مشكل جريل هاوس</h3>
+                <p class="featured-desc">تشكيلة مشويات فحم مميزة مع الأرز والخضار المشوي</p>
+              </div>
+              <a href="#menu" class="btn btn-outline featured-btn">شوف في المنيو</a>
+            </figcaption>
+          </figure>
+
+          <figure class="featured-card">
+            <div class="featured-img-wrap">
+              <img
+                src="food4.jpg"
+                alt="فراخ مشوية على الفحم"
+                loading="lazy"
+                class="lightbox-img"
+                data-caption="فراخ مشوية على الفحم"
+                onerror="this.closest('figure').style.display='none'"
+              />
+            </div>
+            <figcaption class="featured-body">
+              <div>
+                <h3 class="featured-title">فراخ مشوية على الفحم</h3>
+                <p class="featured-desc">فراخ متبلة ومشوية على الفحم على أصولها</p>
+              </div>
+              <a href="#menu" class="btn btn-outline featured-btn">شوف في المنيو</a>
+            </figcaption>
+          </figure>
+
+          <figure class="featured-card">
+            <div class="featured-img-wrap">
+              <img
+                src="food6.jpg"
+                alt="بيف برجر"
+                loading="lazy"
+                class="lightbox-img"
+                data-caption="بيف برجر"
+                onerror="this.closest('figure').style.display='none'"
+              />
+            </div>
+            <figcaption class="featured-body">
+              <div>
+                <h3 class="featured-title">بيف برجر</h3>
+                <p class="featured-desc">برجر لحم بقري طازج مع الخضار والصوص والبطاطس</p>
+              </div>
+              <a href="#menu" class="btn btn-outline featured-btn">شوف في المنيو</a>
+            </figcaption>
+          </figure>
+
+          <figure class="featured-card">
+            <div class="featured-img-wrap">
+              <img
+                src="food10.jpg"
+                alt="مولتن كيك بالايس كريم"
+                loading="lazy"
+                class="lightbox-img"
+                data-caption="مولتن كيك بالايس كريم"
+                onerror="this.closest('figure').style.display='none'"
+              />
+            </div>
+            <figcaption class="featured-body">
+              <div>
+                <h3 class="featured-title">مولتن كيك بالايس كريم</h3>
+                <p class="featured-desc">مولتن شوكولاتة دافئ مع بولة آيس كريم فانيليا</p>
+              </div>
+              <a href="#menu" class="btn btn-outline featured-btn">شوف في المنيو</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Full Menu Section -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">منيو جريل هاوس</h2>
+          <p class="section-subtitle">تصفح المنيو الكامل، وابحث عن صنفك المفضل أو اختر القسم مباشرة</p>
+          <div class="divider"></div>
+        </div>
+
+        <div class="menu-controls">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="menuSearch"
+              class="search-input"
+              placeholder="ابحث عن صنف..."
+              aria-label="ابحث عن صنف في المنيو"
+            />
+          </div>
+          <div id="categoryFilters" class="category-filters" role="tablist" aria-label="أقسام المنيو"></div>
+        </div>
+
+        <div id="menuContainer" aria-live="polite"></div>
+
+        <div class="menu-tax-note">
+          ℹ️ الأسعار لا تشمل ضريبة القيمة المضافة (14%) — الفطار حتى الساعة 2 ظهراً
+        </div>
+      </div>
+    </section>
+
+    <!-- 5.5. Gallery Section (من أجواء وعروض جريل هاوس) -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">من أجواء وعروض جريل هاوس</h2>
+          <p class="section-subtitle">صور من مطبخنا وأجواء المطعم</p>
+          <div class="divider"></div>
+        </div>
+
+        <!-- First Row: 5 Promo Posters -->
+        <div class="promo-grid">
+          
+
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img
+                src="promo2.jpg"
+                alt="خطط الويك إند بتبدأ من عندنا"
+                loading="lazy"
+                class="lightbox-img"
+                data-caption="خطط الويك إند بتبدأ من عندنا"
+                onerror="this.closest('figure').style.display='none'"
+              />
+            </div>
+            <figcaption class="gallery-caption">خطط الويك إند بتبدأ من عندنا</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img
+                src="promo3.jpg"
+                alt="اطلبوا أكلتكم وسيبوا اللمة علينا"
+                loading="lazy"
+                class="lightbox-img"
+                data-caption="اطلبوا أكلتكم وسيبوا اللمة علينا"
+                onerror="this.closest('figure').style.display='none'"
+              />
+            </div>
+            <figcaption class="gallery-caption">اطلبوا أكلتكم وسيبوا اللمة علينا</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img
+                src="promo4.jpg"
+                alt="أكلة سريعة؟ بس بطعم يستاهل"
+                loading="lazy"
+                class="lightbox-img"
+                data-caption="أكلة سريعة؟ بس بطعم يستاهل"
+                onerror="this.closest('figure').style.display='none'"
+              />
+            </div>
+            <figcaption class="gallery-caption">أكلة سريعة؟ بس بطعم يستاهل</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img
+                src="promo5.jpg"
+                alt="مين يقدر يقول لأ على حاجة حلوة؟"
+                loading="lazy"
+                class="lightbox-img"
+                data-caption="مين يقدر يقول لأ على حاجة حلوة؟"
+                onerror="this.closest('figure').style.display='none'"
+              />
+            </div>
+            <figcaption class="gallery-caption">مين يقدر يقول لأ على حاجة حلوة؟</figcaption>
+          </figure>
+        </div>
+
+        <!-- Second Row: Food Photos -->
+        <div class="gallery-food-grid">
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="food2.jpg" alt="صينية مشويات مشكل" loading="lazy" class="lightbox-img" data-caption="صينية مشويات مشكل" onerror="this.closest('figure').style.display='none'" />
+            </div>
+            <figcaption class="gallery-caption">صينية مشويات مشكل</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="food3.jpg" alt="مشويات على الفحم" loading="lazy" class="lightbox-img" data-caption="مشويات على الفحم" onerror="this.closest('figure').style.display='none'" />
+            </div>
+            <figcaption class="gallery-caption">مشويات على الفحم</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="food5.jpg" alt="فرخة مشوية بالأرز" loading="lazy" class="lightbox-img" data-caption="فرخة مشوية بالأرز" onerror="this.closest('figure').style.display='none'" />
+            </div>
+            <figcaption class="gallery-caption">فرخة مشوية بالأرز</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="food7.jpg" alt="ساندوتش كفتة" loading="lazy" class="lightbox-img" data-caption="ساندوتش كفتة" onerror="this.closest('figure').style.display='none'" />
+            </div>
+            <figcaption class="gallery-caption">ساندوتش كفتة</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="food8.jpg" alt="ساندوتش شيش طاووق" loading="lazy" class="lightbox-img" data-caption="ساندوتش شيش طاووق" onerror="this.closest('figure').style.display='none'" />
+            </div>
+            <figcaption class="gallery-caption">ساندوتش شيش طاووق</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="food9.jpg" alt="كفتة على الفحم" loading="lazy" class="lightbox-img" data-caption="كفتة على الفحم" onerror="this.closest('figure').style.display='none'" />
+            </div>
+            <figcaption class="gallery-caption">كفتة على الفحم</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="food11.jpg" alt="شوكولاتة كيك" loading="lazy" class="lightbox-img" data-caption="شوكولاتة كيك" onerror="this.closest('figure').style.display='none'" />
+            </div>
+            <figcaption class="gallery-caption">شوكولاتة كيك</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <div class="gallery-img-wrap">
+              <img src="food12.jpg" alt="مولتن كيك" loading="lazy" class="lightbox-img" data-caption="مولتن كيك" onerror="this.closest('figure').style.display='none'" />
+            </div>
+            <figcaption class="gallery-caption">مولتن كيك</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 & 7. Location & Reviews Section -->
+    <section id="location">
+      <div class="container">
+        <div class="split-grid">
+          <!-- Location Card -->
+          <div class="panel-card">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div>
+                <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 6px;">المكان والخريطة</h2>
+                <p style="color: var(--muted); font-size: 0.94rem;">
+                  نستقبلكم في قلب الغردقة بإطلالة مباشرة على البحر في موقع سهل الوصول.
+                </p>
+              </div>
+              <div class="address-box">
+                <span class="address-label">📍 العنوان</span>
+                <p class="address-text">شارع شيراتون (Sheraton Rd)، الغردقة، بجوار The View Hurghada و Mahmya Beach</p>
+              </div>
+              <div class="map-frame-wrap">
+                <iframe
+                  src="https://maps.google.com/maps?q=Grill%20House%20Restaurant%20%26%20Cafe%20Hurghada&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  style="width:100%;height:300px;border:0;border-radius:16px;display:block"
+                  loading="lazy"
+                  title="موقع جريل هاوس على خرائط جوجل"
+                ></iframe>
+              </div>
+            </div>
+            <div>
+              <div class="location-actions">
+                <a
+                  href="https://www.google.com/maps/place/Grill+House+Restaurant+%26+Cafe/@27.204056,33.849095,17z"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sea"
+                >
+                  🗺️ افتح في خرائط جوجل
+                </a>
+                <button type="button" id="shareLocationBtn" class="btn btn-outline">
+                  📤 مشاركة الموقع
+                </button>
+              </div>
+              <div id="shareFeedback" class="share-feedback" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Reviews Card -->
+          <div class="panel-card" id="reviews">
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div>
+                <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 6px;">آراء وتقييمات الزوار</h2>
+                <p style="color: var(--muted); font-size: 0.94rem;">
+                  تقييم حقيقي موثّق على خرائط جوجل من زوارنا في الغردقة.
+                </p>
+              </div>
+
+              <div class="rating-showcase">
+                <div class="rating-big">4.8</div>
+                <div class="rating-stars" aria-label="4.8 من 5 نجوم">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span class="rating-star-partial">★</span>
+                </div>
+                <div class="rating-summary-text">4.8 ★ (2,843 تقييم على جوجل)</div>
+                <div class="rating-source">التقييم العام من أصل 5 بناءً على 2,843 مراجعة حقيقية على Google Maps</div>
+              </div>
+            </div>
+
+            <a
+              href="https://www.google.com/maps/place/Grill+House+Restaurant+%26+Cafe/@27.204056,33.849095,17z"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              style="width: 100%;"
+            >
+              ⭐ شوف كل التقييمات على جوجل
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <h2 class="section-title">تواصل معنا والحجز</h2>
+          <p class="section-subtitle">للحجز، الطلبات، أو الاستفسار تواصل معنا مباشرة عبر الهاتف أو واتساب</p>
+          <a href="tel:01000490031" class="phone-display">010 00490031</a>
+          <div class="contact-actions">
+            <a href="tel:01000490031" class="btn btn-primary">📞 اتصال مباشر</a>
+            <a
+              href="https://wa.me/201000490031"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sea"
+            >💬 مراسلة واتساب</a>
+            <a
+              href="https://www.facebook.com/grillhousehurghada"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >📘 صفحة فيسبوك</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand ruqaa">جريل هاوس</div>
+      <p class="footer-sub">GRILL HOUSE — RESTAURANT &amp; CAFE • شارع شيراتون، الغردقة</p>
+      <div class="footer-links">
+        <a href="https://www.facebook.com/grillhousehurghada" target="_blank" rel="noopener noreferrer">فيسبوك</a>
+        <a href="https://wa.me/201000490031" target="_blank" rel="noopener noreferrer">واتساب</a>
+      </div>
+      <p class="footer-copy">© جريل هاوس الغردقة — جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <!-- 10. Fixed Sticky Bottom Bar on Mobile -->
+  <nav class="mobile-bottom-bar" aria-label="إجراءات سريعة">
+    <a href="tel:01000490031" class="mobile-bar-btn mb-call">📞 اتصال</a>
+    <a
+      href="https://wa.me/201000490031"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mobile-bar-btn mb-wa"
+    >💬 واتساب</a>
+    <a href="#menu" class="mobile-bar-btn mb-menu">🍽️ المنيو</a>
+  </nav>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="عرض الصورة">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="إغلاق">×</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORY_COLORS = {
+      "الكل": { accent: "#d8b778", dim: "rgba(216, 183, 120, 0.16)", border: "rgba(216, 183, 120, 0.45)" },
+      "الفطار والإضافات": { accent: "#f2b84b", dim: "rgba(242, 184, 75, 0.16)", border: "rgba(242, 184, 75, 0.45)" },
+      "السلطات": { accent: "#6fcf97", dim: "rgba(111, 207, 151, 0.16)", border: "rgba(111, 207, 151, 0.45)" },
+      "الشوربة والمحاشي": { accent: "#eb8c34", dim: "rgba(235, 140, 52, 0.16)", border: "rgba(235, 140, 52, 0.45)" },
+      "الأطباق الرئيسية": { accent: "#e07a5f", dim: "rgba(224, 122, 95, 0.16)", border: "rgba(224, 122, 95, 0.45)" },
+      "البيتزا": { accent: "#e64949", dim: "rgba(230, 73, 73, 0.16)", border: "rgba(230, 73, 73, 0.45)" },
+      "المشويات": { accent: "#ff6b35", dim: "rgba(255, 107, 53, 0.16)", border: "rgba(255, 107, 53, 0.45)" },
+      "الأطباق الجانبية": { accent: "#e9c46a", dim: "rgba(233, 196, 106, 0.16)", border: "rgba(233, 196, 106, 0.45)" },
+      "الطواجن": { accent: "#d48c46", dim: "rgba(212, 140, 70, 0.16)", border: "rgba(212, 140, 70, 0.45)" },
+      "الصواني المميزة": { accent: "#e5b35a", dim: "rgba(229, 179, 90, 0.16)", border: "rgba(229, 179, 90, 0.45)" },
+      "الساندوتشات": { accent: "#e0a96d", dim: "rgba(224, 169, 109, 0.16)", border: "rgba(224, 169, 109, 0.45)" },
+      "المشروبات": { accent: "#4ea8de", dim: "rgba(78, 168, 222, 0.16)", border: "rgba(78, 168, 222, 0.45)" },
+      "الحلو": { accent: "#f28482", dim: "rgba(242, 132, 130, 0.16)", border: "rgba(242, 132, 130, 0.45)" }
+    };
+
+    const CATEGORY_NOTES = {
+      "الفطار والإضافات": "يُقدم الفطار حتى الساعة 2 ظهراً",
+      "الأطباق الرئيسية": "تُقدم مع أرز أو بطاطس + سلطة",
+      "البيتزا": "تُقدم مع صوص رانش أو باربكيو"
+    };
+
+    const MAPS_PLACE_URL = "https://www.google.com/maps/place/Grill+House+Restaurant+%26+Cafe/@27.204056,33.849095,17z";
+
+    function normalizeArabic(str) {
+      return (str || "")
+        .toString()
+        .trim()
+        .toLowerCase()
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/[\u064B-\u065F]/g, "");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const menuSectionEl = document.getElementById("menu");
+      const filtersEl = document.getElementById("categoryFilters");
+      const containerEl = document.getElementById("menuContainer");
+      const searchEl = document.getElementById("menuSearch");
+      const shareBtn = document.getElementById("shareLocationBtn");
+      const shareFeedback = document.getElementById("shareFeedback");
+
+      const lightboxEl = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxClose = document.getElementById("lightboxClose");
+
+      const categories = ["الكل", ...new Set(MENU.map((item) => item.c))];
+      let activeCategory = "الكل";
+      let searchQuery = "";
+      const filterButtons = [];
+
+      function applyCategoryTheme(category) {
+        const theme = CATEGORY_COLORS[category] || CATEGORY_COLORS["الكل"];
+        menuSectionEl.style.setProperty("--accent", theme.accent);
+        menuSectionEl.style.setProperty("--accent-dim", theme.dim);
+        menuSectionEl.style.setProperty("--accent-border", theme.border);
+      }
+
+      function buildFilters() {
+        filtersEl.innerHTML = "";
+        categories.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
+          btn.textContent = cat;
+          btn.dataset.category = cat;
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", cat === activeCategory ? "true" : "false");
+          btn.addEventListener("click", () => {
+            activeCategory = cat;
+            applyCategoryTheme(activeCategory);
+            updateFilterStates();
+            renderMenu();
+          });
+          filtersEl.appendChild(btn);
+          filterButtons.push(btn);
+        });
+      }
+
+      function updateFilterStates() {
+        filterButtons.forEach((btn) => {
+          const isActive = btn.dataset.category === activeCategory;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+      }
+
+      function createItemCard(item) {
+        const card = document.createElement("article");
+        card.className = "menu-item";
+
+        const info = document.createElement("div");
+        info.className = "item-info";
+
+        const nameEl = document.createElement("h4");
+        nameEl.className = "item-name";
+        nameEl.textContent = item.n;
+        info.appendChild(nameEl);
+
+        if (item.d && item.d.trim() !== "") {
+          const descEl = document.createElement("p");
+          descEl.className = "item-desc";
+          descEl.textContent = item.d;
+          info.appendChild(descEl);
+        }
+
+        const priceEl = document.createElement("div");
+        priceEl.className = "item-price";
+        priceEl.textContent = `${item.p} L.E`;
+
+        card.appendChild(info);
+        card.appendChild(priceEl);
+        return card;
+      }
+
+      function renderMenu() {
+        const normQuery = normalizeArabic(searchQuery);
+        const filtered = MENU.filter((item) => {
+          const matchesCat = activeCategory === "الكل" || item.c === activeCategory;
+          if (!matchesCat) return false;
+          if (!normQuery) return true;
+          const haystack = normalizeArabic(`${item.n} ${item.d} ${item.c}`);
+          return haystack.includes(normQuery);
+        });
+
+        containerEl.innerHTML = "";
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "menu-empty";
+          empty.textContent = "لا توجد أصناف مطابقة لبحثك. جرّب كلمة أخرى أو اختر «الكل».";
+          containerEl.appendChild(empty);
+          return;
+        }
+
+        const visibleCategories = [...new Set(filtered.map((item) => item.c))];
+
+        visibleCategories.forEach((cat) => {
+          const group = document.createElement("div");
+          group.className = "menu-group";
+
+          const header = document.createElement("div");
+          header.className = "menu-group-header";
+
+          const title = document.createElement("h3");
+          title.className = "menu-group-title";
+          title.textContent = cat;
+          header.appendChild(title);
+
+          if (CATEGORY_NOTES[cat]) {
+            const note = document.createElement("span");
+            note.className = "menu-group-note";
+            note.textContent = CATEGORY_NOTES[cat];
+            header.appendChild(note);
+          }
+
+          group.appendChild(header);
+
+          const grid = document.createElement("div");
+          grid.className = "menu-grid";
+
+          filtered
+            .filter((item) => item.c === cat)
+            .forEach((item) => {
+              grid.appendChild(createItemCard(item));
+            });
+
+          group.appendChild(grid);
+          containerEl.appendChild(group);
+        });
+      }
+
+      searchEl.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderMenu();
+      });
+
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const shareData = {
+            title: "جريل هاوس — الغردقة",
+            text: "موقع مطعم وكافيه جريل هاوس — شارع شيراتون، الغردقة، بجوار The View Hurghada و Mahmya Beach",
+            url: MAPS_PLACE_URL
+          };
+
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+              shareFeedback.textContent = "تمت مشاركة الموقع بنجاح";
+              return;
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+            }
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(MAPS_PLACE_URL);
+              shareFeedback.textContent = "تم نسخ رابط الموقع على خرائط جوجل";
+              return;
+            } catch (err) {
+              // fallback below
+            }
+          }
+
+          shareFeedback.textContent = MAPS_PLACE_URL;
+        });
+      }
+
+      // Lightbox logic for Featured and Gallery images
+      function openLightbox(src, alt, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || caption || "";
+        lightboxCaption.textContent = caption || alt || "";
+        lightboxEl.classList.add("open");
+        lightboxEl.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        if (!lightboxEl.classList.contains("open")) return;
+        lightboxEl.classList.remove("open");
+        lightboxEl.setAttribute("aria-hidden", "true");
+        lightboxImg.src = "";
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll(".featured-img-wrap").forEach((wrap) => {
+        wrap.addEventListener("click", () => {
+          const img = wrap.querySelector("img");
+          if (img) openLightbox(img.getAttribute("src"), img.alt, img.dataset.caption);
+        });
+      });
+
+      document.querySelectorAll(".gallery-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const img = card.querySelector("img");
+          if (img) openLightbox(img.getAttribute("src"), img.alt, img.dataset.caption);
+        });
+      });
+
+      lightboxClose.addEventListener("click", closeLightbox);
+
+      lightboxEl.addEventListener("click", (e) => {
+        if (e.target === lightboxEl || e.target.classList.contains("lightbox-content")) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      applyCategoryTheme(activeCategory);
+      buildFilters();
+      renderMenu();
+    });
+
+    const MENU = [
+      // 1. الفطار والإضافات
+      { c: "الفطار والإضافات", n: "فطار جريل هاوس", d: "فول + جبنة قريش أو قديمة + عسل أسود", p: "120" },
+      { c: "الفطار والإضافات", n: "فطار مصري", d: "طعمية أو فول + بيض + جبنة قريش + عسل أسود أو قديمة + طحينة", p: "120" },
+      { c: "الفطار والإضافات", n: "عسل أسود", d: "إضافة", p: "30" },
+      { c: "الفطار والإضافات", n: "عسل أبيض", d: "إضافة", p: "60" },
+      { c: "الفطار والإضافات", n: "بوم فريت", d: "إضافة", p: "40" },
+      { c: "الفطار والإضافات", n: "فول سادة", d: "إضافة", p: "40" },
+      { c: "الفطار والإضافات", n: "فول بالزبدة", d: "إضافة", p: "70" },
+      { c: "الفطار والإضافات", n: "فول بالسجق", d: "إضافة", p: "90" },
+      { c: "الفطار والإضافات", n: "فطير مشلتت كاملة", d: "إضافة", p: "120" },
+
+      // 2. السلطات
+      { c: "السلطات", n: "سلطة بلدي - طماطم - مخللات", d: "", p: "35" },
+      { c: "السلطات", n: "سلطة زبادي - طحينة", d: "", p: "40" },
+      { c: "السلطات", n: "سلطة بابا غنوج", d: "", p: "45" },
+      { c: "السلطات", n: "سلطة حمص طحينة", d: "", p: "45" },
+      { c: "السلطات", n: "كول سلو", d: "", p: "50" },
+      { c: "السلطات", n: "سلطة شرائح", d: "", p: "60" },
+      { c: "السلطات", n: "جريك سالاد", d: "", p: "90" },
+      { c: "السلطات", n: "سلطة تونة", d: "", p: "150" },
+      { c: "السلطات", n: "سيزر سالاد بالفراخ", d: "", p: "120" },
+      { c: "السلطات", n: "سلطة فراخ", d: "", p: "120" },
+
+      // 3. الشوربة والمحاشي
+      { c: "الشوربة والمحاشي", n: "شوربة لسان عصفور", d: "", p: "35" },
+      { c: "الشوربة والمحاشي", n: "شوربة عدس", d: "", p: "50" },
+      { c: "الشوربة والمحاشي", n: "شوربة خضار", d: "", p: "45" },
+      { c: "الشوربة والمحاشي", n: "شوربة فراخ بالكريمة", d: "", p: "65" },
+      { c: "الشوربة والمحاشي", n: "شوربة كوارع بالبهارات", d: "", p: "95" },
+      { c: "الشوربة والمحاشي", n: "طبق محشي مشكل", d: "كوسة - باذنجان - فلفل - كرنب", p: "100" },
+      { c: "الشوربة والمحاشي", n: "طاجن ورق عنب كوارع", d: "", p: "450" },
+      { c: "الشوربة والمحاشي", n: "طبق ورق عنب سادة", d: "", p: "120" },
+      { c: "الشوربة والمحاشي", n: "طبق ممبار", d: "", p: "120" },
+      { c: "الشوربة والمحاشي", n: "محشي إسبيشيال", d: "مشكل وممبار", p: "180" },
+      { c: "الشوربة والمحاشي", n: "1 ك محشي مشكل", d: "", p: "200" },
+
+      // 4. الأطباق الرئيسية
+      { c: "الأطباق الرئيسية", n: "جريل هاوس مشكل جريل", d: "كباب - كفتة - فراخ - ريش بتلو", p: "450" },
+      { c: "الأطباق الرئيسية", n: "مشكل جريل سبيشال", d: "كباب - كفتة - فراخ - ستيك - سجق", p: "450" },
+      { c: "الأطباق الرئيسية", n: "مشكل VIP جريل", d: "كباب - كفتة - فراخ - سجق - ريش ضاني", p: "650" },
+      { c: "الأطباق الرئيسية", n: "طبق مشكل جريل", d: "كباب - كفتة - فراخ", p: "400" },
+      { c: "الأطباق الرئيسية", n: "طبق كباب بتلو", d: "", p: "450" },
+      { c: "الأطباق الرئيسية", n: "طبق كفتة بلدي", d: "", p: "375" },
+      { c: "الأطباق الرئيسية", n: "طبق بطة رسمو", d: "1/2 بطة + أرز بسمتي مع حمص إيطالي", p: "450" },
+      { c: "الأطباق الرئيسية", n: "طبق كبدة مشوية أو بانيه", d: "", p: "325" },
+      { c: "الأطباق الرئيسية", n: "طبق شيش طاووق", d: "", p: "350" },
+      { c: "الأطباق الرئيسية", n: "طبق فراخ بانيه", d: "", p: "325" },
+      { c: "الأطباق الرئيسية", n: "طبق شاورما فراخ", d: "", p: "350" },
+      { c: "الأطباق الرئيسية", n: "طبق شاورما لحمة", d: "", p: "375" },
+      { c: "الأطباق الرئيسية", n: "طبق سجق بلدي", d: "", p: "325" },
+      { c: "الأطباق الرئيسية", n: "طبق ريش بتلو", d: "", p: "475" },
+      { c: "الأطباق الرئيسية", n: "بوفتيك", d: "", p: "400" },
+      { c: "الأطباق الرئيسية", n: "بيكاتا", d: "مشروم أو بيور بيوز", p: "450" },
+      { c: "الأطباق الرئيسية", n: "طبق بيف فيليه", d: "مشروم أو بيور بيوز", p: "500" },
+
+      // 5. البيتزا
+      { c: "البيتزا", n: "بيتزا مارجريتا", d: "صوص طماطم - موتزاريلا", p: "140" },
+      { c: "البيتزا", n: "بيتزا فراخ", d: "صوص طماطم - فلفل", p: "180" },
+      { c: "البيتزا", n: "بيتزا فراخ باربكيو", d: "صوص طماطم - فلفل", p: "185" },
+      { c: "البيتزا", n: "بيتزا مشروم", d: "صوص طماطم - مشروم - بصل", p: "180" },
+      { c: "البيتزا", n: "بيتزا مشكل جبن", d: "صوص طماطم - 4 أنواع جبن - زيتون", p: "185" },
+      { c: "البيتزا", n: "بيتزا فصول السنة", d: "صوص طماطم - نوعين لحوم - خضار", p: "200" },
+      { c: "البيتزا", n: "بيتزا تونة", d: "صوص طماطم - بصل - تونة - زيتون", p: "225" },
+      { c: "البيتزا", n: "بيتزا سلامي", d: "صوص طماطم - سلامي - موتزاريلا", p: "185" },
+      { c: "البيتزا", n: "بيتزا سجق بلدي", d: "صوص بلدي - سجق - طماطم - خضار", p: "180" },
+      { c: "البيتزا", n: "بيتزا جريل هاوس", d: "أي نوع بيتزا من اختيارك ستاف كراست", p: "250" },
+
+      // 6. المشويات
+      { c: "المشويات", n: "1 ك كباب بتلو", d: "", p: "1250" },
+      { c: "المشويات", n: "1 ك كفتة بلدي", d: "", p: "1000" },
+      { c: "المشويات", n: "1 ك ريش بتلو", d: "", p: "1300" },
+      { c: "المشويات", n: "1 ك مشكل كباب و كفتة طرب", d: "", p: "1150" },
+      { c: "المشويات", n: "موزة ضاني", d: "مع فتة أو أرز مكسرات", p: "1100" },
+      { c: "المشويات", n: "جوز حمام محشي", d: "فريك أو أرز", p: "400" },
+      { c: "المشويات", n: "1 ك كبدة إسكندراني أو مشوية", d: "", p: "750" },
+      { c: "المشويات", n: "1 ك بوفتيك", d: "", p: "800" },
+      { c: "المشويات", n: "فرخة مشوية على الفحم", d: "", p: "350" },
+      { c: "المشويات", n: "1/2 فرخة مشوية على الفحم", d: "", p: "180" },
+      { c: "المشويات", n: "1/4 فرخة مشوية ورك على الفحم", d: "", p: "90" },
+      { c: "المشويات", n: "1/4 فرخة مشوية صدر على الفحم", d: "", p: "100" },
+      { c: "المشويات", n: "فرخة بلدي + أرز بسمتي + ملوخية", d: "", p: "900" },
+      { c: "المشويات", n: "بطة بلدي + أرز بسمتي + ملوخية", d: "", p: "900" },
+      { c: "المشويات", n: "1 ك فراخ بانيه", d: "", p: "600" },
+      { c: "المشويات", n: "1 ك شيش طاووق", d: "", p: "700" },
+      { c: "المشويات", n: "1 ك سجق بلدي", d: "", p: "700" },
+
+      // 7. الأطباق الجانبية
+      { c: "الأطباق الجانبية", n: "أرز شمية", d: "", p: "30" },
+      { c: "الأطباق الجانبية", n: "أرز بسمتي", d: "", p: "55" },
+      { c: "الأطباق الجانبية", n: "أرز بسمتي بالمكسرات", d: "", p: "85" },
+      { c: "الأطباق الجانبية", n: "أرز بسمتي بالكبدة والقوانح", d: "", p: "100" },
+      { c: "الأطباق الجانبية", n: "طاجن أرز معمر", d: "", p: "130" },
+      { c: "الأطباق الجانبية", n: "طاجن أرز معمر باللحمة", d: "", p: "350" },
+      { c: "الأطباق الجانبية", n: "طاجن أرز معمر بالحمام", d: "", p: "450" },
+      { c: "الأطباق الجانبية", n: "فتة سادة", d: "", p: "100" },
+      { c: "الأطباق الجانبية", n: "فتة لحمة", d: "", p: "350" },
+      { c: "الأطباق الجانبية", n: "فتة كوارع", d: "", p: "500" },
+      { c: "الأطباق الجانبية", n: "كبسة لحمة", d: "", p: "350" },
+      { c: "الأطباق الجانبية", n: "كبسة فراخ (1/2 فرخة)", d: "", p: "350" },
+      { c: "الأطباق الجانبية", n: "اسباجيتي باللحمة المفرومة", d: "", p: "130" },
+      { c: "الأطباق الجانبية", n: "اسباجيتي سادة", d: "", p: "90" },
+      { c: "الأطباق الجانبية", n: "بينا أرابياتا بصوص الطماطم الحار", d: "", p: "90" },
+      { c: "الأطباق الجانبية", n: "بينا ألفريدو", d: "", p: "130" },
+      { c: "الأطباق الجانبية", n: "بينا كواترو فور ماجي", d: "", p: "140" },
+      { c: "الأطباق الجانبية", n: "بطاطس بوم فريت", d: "", p: "40" },
+      { c: "الأطباق الجانبية", n: "بطاطس مهروسة", d: "", p: "55" },
+      { c: "الأطباق الجانبية", n: "خضار سوتيه", d: "", p: "80" },
+      { c: "الأطباق الجانبية", n: "سمبوسك جبنة", d: "", p: "60" },
+      { c: "الأطباق الجانبية", n: "فتة لحمة ضاني", d: "", p: "500" },
+      { c: "الأطباق الجانبية", n: "كبسة لحمة ضاني", d: "", p: "500" },
+
+      // 8. الطواجن
+      { c: "الطواجن", n: "طاجن ملوخية", d: "", p: "40" },
+      { c: "الطواجن", n: "طاجن خضار اليوم", d: "", p: "40" },
+      { c: "الطواجن", n: "طاجن بامية", d: "", p: "45" },
+      { c: "الطواجن", n: "طاجن بامية باللحمة", d: "", p: "300" },
+      { c: "الطواجن", n: "طاجن خضار اللحوم باللحمة", d: "", p: "300" },
+      { c: "الطواجن", n: "طاجن خضار اللحوم باللحمة الضاني", d: "", p: "350" },
+      { c: "الطواجن", n: "طاجن كباب حله", d: "", p: "300" },
+      { c: "الطواجن", n: "طاجن فراخ صوص كاري", d: "", p: "350" },
+      { c: "الطواجن", n: "طاجن لحمة صوص كاري", d: "", p: "400" },
+      { c: "الطواجن", n: "طاجن لحمة بالفريك", d: "", p: "300" },
+      { c: "الطواجن", n: "طاجن فريك", d: "", p: "120" },
+      { c: "الطواجن", n: "طاجن كوارع", d: "", p: "350" },
+      { c: "الطواجن", n: "طاجن سجق", d: "", p: "150" },
+      { c: "الطواجن", n: "طاجن مسقعة باللحمة المفرومة", d: "", p: "130" },
+      { c: "الطواجن", n: "طاجن مسقعة", d: "", p: "90" },
+      { c: "الطواجن", n: "طاجن كبدة إسكندراني", d: "", p: "170" },
+      { c: "الطواجن", n: "طاجن مكرونة بشاميل", d: "", p: "120" },
+      { c: "الطواجن", n: "طاجن مكرونة نجرسكو", d: "", p: "140" },
+      { c: "الطواجن", n: "طاجن إسبيشيال ضاني أو بلدي", d: "", p: "500" },
+
+      // 9. الصواني المميزة
+      { c: "الصواني المميزة", n: "صينية الفراخ البلدي", d: "فرخة بلدي تكفي شخصين + محشي مشكل + خضار اليوم + شوربة/لسان", p: "700" },
+      { c: "الصواني المميزة", n: "صينية لحمة ضاني", d: "لحمة ضاني محمرة 400 جرام + أرز بسمتي + مشحم + مشكل + خضار اليوم", p: "950" },
+      { c: "الصواني المميزة", n: "صينية الموزة بتلو", d: "موزة بتلو + أرز بسمتي + مشحم + خضار اليوم + سلطة + سمبوسك جبنة", p: "850" },
+      { c: "الصواني المميزة", n: "صينية مشويات مشكل", d: "1 ك كفتة + 1 فرخة مشوية + 1/2 ممبار + سمبوسك جبنة + بسمتي + مشحم + خضار اليوم", p: "1500" },
+      { c: "الصواني المميزة", n: "صينية مشويات مشكل جريل هاوس", d: "1/3 كباب + 1/3 كفتة + 1/2 ريش بتلو + 1/2 فراخ + أرز بسمتي + سمبوسك جبنة + خضار اليوم + مشحم + سلطة", p: "1750" },
+      { c: "الصواني المميزة", n: "صينية أمة الميلة", d: "فراخ شيش - 2/1 كفتة - 2/1 كباب - 2/1 سجق - 2/1 جريل فرخ - أرز - محشي - خضار - ملوخية", p: "2750" },
+      { c: "الصواني المميزة", n: "صينية VIP", d: "فرخة بلدي توسكي - 4 بيجون - 4 فرد حمام - 2/1 كفتة - ممبار - أرز - خضار اليوم - سمبوسك جبنة - لحمة بلدي", p: "3000" },
+
+      // 10. الساندوتشات
+      { c: "الساندوتشات", n: "بيف برجر", d: "", p: "140" },
+      { c: "الساندوتشات", n: "بيف برجر بالبيض أو بالجبنة", d: "", p: "175" },
+      { c: "الساندوتشات", n: "فراخ بانيه", d: "", p: "130" },
+      { c: "الساندوتشات", n: "كفته بلدي", d: "", p: "130" },
+      { c: "الساندوتشات", n: "حواوشي", d: "", p: "120" },
+      { c: "الساندوتشات", n: "شاورما فراخ", d: "", p: "130" },
+      { c: "الساندوتشات", n: "شاورما لحمة", d: "", p: "140" },
+      { c: "الساندوتشات", n: "شيش طاووق", d: "", p: "130" },
+      { c: "الساندوتشات", n: "تونة", d: "", p: "130" },
+      { c: "الساندوتشات", n: "سجق بلدي", d: "", p: "120" },
+      { c: "الساندوتشات", n: "كبدة اسكندراني", d: "", p: "110" },
+
+      // 11. المشروبات
+      { c: "المشروبات", n: "صن شاين", d: "كوكتيلات", p: "50" },
+      { c: "المشروبات", n: "بلو بيري صن شاين", d: "كوكتيلات", p: "55" },
+      { c: "المشروبات", n: "فيرجن موهيتو", d: "كوكتيلات", p: "60" },
+      { c: "المشروبات", n: "فروزن سمر", d: "كوكتيلات", p: "90" },
+      { c: "المشروبات", n: "سموزي", d: "كوكتيلات", p: "90" },
+      { c: "المشروبات", n: "كيوي بالجرجير", d: "كوكتيلات", p: "120" },
+      { c: "المشروبات", n: "زبادي بالفواكة", d: "كوكتيلات", p: "80" },
+      { c: "المشروبات", n: "زبادي بالعسل", d: "كوكتيلات", p: "65" },
+      { c: "المشروبات", n: "الأناناس بالزنجبيل", d: "كوكتيلات", p: "75" },
+      { c: "المشروبات", n: "كوكتيل الموسم", d: "كوكتيلات", p: "100" },
+      { c: "المشروبات", n: "كوكتيل جريل هاوس", d: "كوكتيلات", p: "140" },
+      { c: "المشروبات", n: "سوبر بينا كولادا", d: "كوكتيلات", p: "90" },
+      { c: "المشروبات", n: "موز مع فراولة مع نعناع", d: "كوكتيلات", p: "90" },
+      { c: "المشروبات", n: "كيوي مانجو", d: "كوكتيلات", p: "130" },
+      { c: "المشروبات", n: "قهوة تركي", d: "قهوة", p: "40" },
+      { c: "المشروبات", n: "قهوة تركي دوبل", d: "قهوة", p: "55" },
+      { c: "المشروبات", n: "قهوة فرنساوي", d: "قهوة", p: "50" },
+      { c: "المشروبات", n: "قهوة فرنساوي دوبل", d: "قهوة", p: "60" },
+      { c: "المشروبات", n: "قهوة تركي بندق", d: "قهوة", p: "80" },
+      { c: "المشروبات", n: "نسكافيه", d: "قهوة", p: "40" },
+      { c: "المشروبات", n: "نسكافيه باللبن", d: "قهوة", p: "60" },
+      { c: "المشروبات", n: "اسبرسو", d: "قهوة", p: "55" },
+      { c: "المشروبات", n: "اسبرسو دوبل", d: "قهوة", p: "65" },
+      { c: "المشروبات", n: "ماكياتو", d: "قهوة", p: "60" },
+      { c: "المشروبات", n: "كابتشينو", d: "قهوة", p: "75" },
+      { c: "المشروبات", n: "شاي", d: "مشروبات ساخنة", p: "35" },
+      { c: "المشروبات", n: "شاي أخضر", d: "مشروبات ساخنة", p: "40" },
+      { c: "المشروبات", n: "براد شاي", d: "مشروبات ساخنة", p: "60" },
+      { c: "المشروبات", n: "شاي باللبن", d: "مشروبات ساخنة", p: "50" },
+      { c: "المشروبات", n: "يانسون / نعناع / قرفة / كركدية", d: "مشروبات ساخنة", p: "40" },
+      { c: "المشروبات", n: "قرفة بالزنجبيل", d: "مشروبات ساخنة", p: "45" },
+      { c: "المشروبات", n: "ميكس أعشاب بالعسل", d: "مشروبات ساخنة", p: "60" },
+      { c: "المشروبات", n: "شيكولاته ساخنة", d: "مشروبات ساخنة", p: "80" },
+      { c: "المشروبات", n: "هوت نوتيلا", d: "مشروبات ساخنة", p: "80" },
+      { c: "المشروبات", n: "هوت سيدر", d: "مشروبات ساخنة", p: "65" },
+      { c: "المشروبات", n: "سيدر برتقال", d: "مشروبات ساخنة", p: "80" },
+      { c: "المشروبات", n: "سحلب مكسرات / فواكه", d: "مشروبات ساخنة", p: "80" },
+      { c: "المشروبات", n: "إضافة لبن أو عسل", d: "مشروبات ساخنة", p: "20" },
+      { c: "المشروبات", n: "مياه صغيرة", d: "مشروبات باردة", p: "15" },
+      { c: "المشروبات", n: "مياه كبيرة", d: "مشروبات باردة", p: "20" },
+      { c: "المشروبات", n: "بيبسي / ميرندا / سفن اب", d: "مشروبات غازية", p: "35" },
+      { c: "المشروبات", n: "بيريل / شويبس / فيروز", d: "مشروبات غازية", p: "40" },
+      { c: "المشروبات", n: "آيس لاتيه", d: "مشروبات باردة", p: "80" },
+      { c: "المشروبات", n: "آيس شوكولاتة", d: "مشروبات باردة", p: "80" },
+      { c: "المشروبات", n: "آيس كوفي", d: "مشروبات باردة", p: "80" },
+      { c: "المشروبات", n: "مشروب طاقة", d: "مشروبات باردة", p: "90" },
+      { c: "المشروبات", n: "ميلك شيك", d: "مشروبات باردة", p: "85" },
+      { c: "المشروبات", n: "فرابيه", d: "مشروبات باردة", p: "90" },
+      { c: "المشروبات", n: "ليمون", d: "عصائر فريش", p: "40" },
+      { c: "المشروبات", n: "ليمون نعناع", d: "عصائر فريش", p: "50" },
+      { c: "المشروبات", n: "بينكي ليمون", d: "عصائر فريش", p: "50" },
+      { c: "المشروبات", n: "برتقال / مانجو / جوافة / فراولة", d: "عصائر فريش", p: "85" },
+      { c: "المشروبات", n: "برتقال بالجزر", d: "عصائر فريش", p: "80" },
+      { c: "المشروبات", n: "بلح / بطيخ", d: "عصائر فريش", p: "90" },
+      { c: "المشروبات", n: "أفوكادو", d: "عصائر فريش", p: "140" },
+      { c: "المشروبات", n: "كيوي", d: "عصائر فريش", p: "110" },
+
+      // 12. الحلو
+      { c: "الحلو", n: "براونيز بالايس كريم", d: "", p: "100" },
+      { c: "الحلو", n: "مولتن كيك", d: "", p: "140" },
+      { c: "الحلو", n: "شوكولاتة كيك", d: "", p: "100" },
+      { c: "الحلو", n: "تيراميسو", d: "", p: "100" },
+      { c: "الحلو", n: "سلطة فواكة", d: "", p: "90" },
+      { c: "الحلو", n: "سلطة فواكه وايس كريم", d: "", p: "95" },
+      { c: "الحلو", n: "كريب بالفواكه وايس كريم", d: "", p: "100" },
+      { c: "الحلو", n: "كريب نوتيلا", d: "", p: "100" },
+      { c: "الحلو", n: "أم علي", d: "", p: "90" },
+      { c: "الحلو", n: "تشيز كيك", d: "", p: "100" },
+      { c: "الحلو", n: "ايس كريم", d: "", p: "40" },
+      { c: "الحلو", n: "ايس كريم بالفواكه", d: "", p: "85" },
+      { c: "الحلو", n: "ايس كريم بالمكسرات", d: "", p: "80" },
+      { c: "الحلو", n: "بانانا سبليت", d: "", p: "90" },
+      { c: "الحلو", n: "وافل", d: "", p: "110" }
+    ];
+  </script>
+</body>
+</html>
