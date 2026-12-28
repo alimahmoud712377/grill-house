@@ -2225,5 +2225,71 @@
       { c: "الحلو", n: "وافل", d: "", p: "110" }
     ];
   </script>
+<style>
+@media (prefers-reduced-motion:no-preference){
+ h1{animation:gh-in 1s ease both}
+ h1+*{animation:gh-in 1s .25s ease both}
+ @keyframes gh-in{from{opacity:0;translate:0 30px}}
+ button,a[class*="btn"]{transition:scale .2s,filter .2s}
+ button:hover,a[class*="btn"]:hover{scale:1.06;filter:brightness(1.1)}
+ img{transition:scale .4s}
+ img:hover{scale:1.04}
+}
+</style>
+<script>
+// ظهور العناصر بحركة أثناء النزول
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.animate([{opacity:0, translate:"0 40px"}, {opacity:1, translate:"0 0"}], {duration:700, easing:"ease-out"});
+    io.unobserve(e.target);
+  }), {threshold:0.15});
+  document.querySelectorAll(".section-title, h3, section img").forEach(el => io.observe(el));
+}
+</script>
+<style>
+body.menu-page main>section:not(#menu),body.menu-page footer{display:none}
+body.menu-page #menu{min-height:100vh;padding-top:30px}
+#backHome{display:none;margin:0 auto 20px;padding:10px 24px;border-radius:30px;border:2px solid currentColor;background:none;color:inherit;font:700 1rem inherit;cursor:pointer}
+body.menu-page #backHome{display:block}
+#book{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000d;perspective:1600px;transition:opacity .5s;cursor:pointer}
+#book .b{position:relative;width:min(300px,70vw);aspect-ratio:3/4;transform-style:preserve-3d}
+#book .l{position:absolute;inset:0;border-radius:6px;display:grid;place-content:center;text-align:center;transform-origin:right center;backface-visibility:hidden;background:#f6ecd8;color:#4a2a14;box-shadow:0 10px 40px #0008;font-size:1.3rem;font-weight:700;line-height:2.2}
+#book .c{background:linear-gradient(135deg,#6e1f14,#2e0a06);color:#e7c16b;border:6px double #e7c16b;font-size:2rem}
+#book .open{animation:flip 1s cubic-bezier(.6,.05,.4,1) forwards}
+@keyframes flip{to{transform:rotateY(165deg)}}
+</style>
+<script>
+(() => {
+  const menu = document.getElementById("menu");
+  const back = document.createElement("button");
+  back.id = "backHome"; back.type = "button"; back.textContent = "→ الرئيسية";
+  menu.prepend(back);
+  back.onclick = () => location.hash = "top";
+  function openBook() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.getElementById("book")?.remove();
+    const book = document.createElement("div");
+    book.id = "book";
+    book.innerHTML = '<div class="b"><div class="l">بالهنا والشفا<br>🍽️</div><div class="l">مشويات على الفحم<br>🔥</div><div class="l">أكل شرقي وغربي<br>🥗</div><div class="l c">المنيو<br>جريل هاوس</div></div>';
+    document.body.append(book);
+    [...book.querySelectorAll(".l")].reverse().forEach((l, i) => { l.style.animationDelay = (.5 + i * .35) + "s"; l.classList.add("open"); });
+    const close = () => { book.style.opacity = 0; setTimeout(() => book.remove(), 500); };
+    book.onclick = close;
+    setTimeout(close, 2600);
+  }
+  function route() {
+    const isMenu = location.hash === "#menu";
+    const was = document.body.classList.contains("menu-page");
+    document.body.classList.toggle("menu-page", isMenu);
+    if (isMenu) { scrollTo({top: 0, behavior: "instant"}); if (!was) openBook(); }
+    else if (was) requestAnimationFrame(() => (document.getElementById(location.hash.slice(1)) || document.body).scrollIntoView({behavior: "instant"}));
+  }
+  addEventListener("hashchange", route);
+  // لو في كود قديم بيمنع تغيير الرابط عند الضغط
+  document.addEventListener("click", e => { if (e.target.closest('a[href="#menu"]')) { e.preventDefault(); e.stopPropagation(); location.hash = "menu"; route(); } }, true);
+  route();
+})();
+</script>
 </body>
 </html>
